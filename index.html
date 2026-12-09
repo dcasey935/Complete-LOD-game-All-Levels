@@ -783,10 +783,10 @@
                 </div>
             </div>
             <div class="controls-right">
-                <button class="icon-btn" id="bgmToggleBtn" title="Toggle Arcade Music">ðµ</button>
-                <button class="icon-btn" id="soundToggleBtn" title="Toggle Sound Effects">ð</button>
-                <button class="icon-btn" id="guideBtn" title="Learning & Review Guide">ð</button>
-                <button class="icon-btn" id="pauseBtn" title="Pause Game">â¸</button>
+                <button class="icon-btn" id="bgmToggleBtn" title="Toggle Arcade Music">&#127925;</button>
+                <button class="icon-btn" id="soundToggleBtn" title="Toggle Sound Effects">&#128266;</button>
+                <button class="icon-btn" id="guideBtn" title="Learning & Review Guide">&#128214;</button>
+                <button class="icon-btn" id="pauseBtn" title="Pause Game">&#9208;</button>
             </div>
         </div>
 
@@ -841,12 +841,12 @@
         <div class="guide-modal" id="guideModal">
             <div class="guide-header">
                 <h3>LEARNING & REVIEW GUIDE</h3>
-                <button class="icon-btn" id="closeGuideBtn">â</button>
+                <button class="icon-btn" id="closeGuideBtn">&#10005;</button>
             </div>
             <div class="guide-content" id="guideContentList"></div>
         </div>
 
-        <div class="footer-brand">PC Builder Basics â¢ Build, Troubleshoot & Protect</div>
+        <div class="footer-brand">PC Builder Basics &#8226; Build, Troubleshoot & Protect</div>
     </div>
 
     <script>
@@ -854,12 +854,12 @@
             { id: 'board', name: 'Motherboard', category: 'board', desc: 'Connects components and contains nonvolatile memory for system firmware. This game uses a board with built-in Wi-Fi.' },
             { id: 'cpu', name: 'CPU', category: 'cpu', desc: 'The brain. It runs every instruction the computer carries out.' },
             { id: 'paste', name: 'Thermal Paste', category: 'paste', desc: 'Fills the tiny gaps between the CPU and cooler so heat can leave.' },
-            { id: 'cooler', name: 'CPU Cooler', category: 'cooler', desc: 'Keeps the brain from overheating â fan cooled, or a radiator for liquid loops.' },
-            { id: 'ram', name: 'RAM', category: 'ram', desc: 'How much the computer can hold in mind at once â like brain cells.' },
+            { id: 'cooler', name: 'CPU Cooler', category: 'cooler', desc: 'Keeps the brain from overheating \u2014 fan cooled, or a radiator for liquid loops.' },
+            { id: 'ram', name: 'RAM', category: 'ram', desc: 'How much the computer can hold in mind at once \u2014 like brain cells.' },
             { id: 'gpu', name: 'GPU', category: 'gpu', desc: 'Makes the pictures: the GUI you see after logging in, and every game frame.' },
-            { id: 'ssd', name: 'SSD', category: 'storage', desc: 'Where everything is stored â pictures, games, applications.' },
-            { id: 'hdd', name: 'Hard Drive', category: 'hdd', desc: 'An older spinning drive â slower than SSD, but cheap for bulk storage.' },
-            { id: 'psu', name: 'PSU', category: 'psu', desc: 'The powerhouse â the mitochondria of the PC. It feeds energy to everything.' },
+            { id: 'ssd', name: 'SSD', category: 'storage', desc: 'Where everything is stored \u2014 pictures, games, applications.' },
+            { id: 'hdd', name: 'Hard Drive', category: 'hdd', desc: 'An older spinning drive \u2014 slower than SSD, but cheap for bulk storage.' },
+            { id: 'psu', name: 'PSU', category: 'psu', desc: 'The powerhouse \u2014 the mitochondria of the PC. It feeds energy to everything.' },
             { id: 'fan', name: 'Case Fan', category: 'fan', desc: 'Pushes the heat out of the chassis.' },
             { id: 'accessories', name: 'Accessories', category: 'accessories', desc: 'External peripherals such as a monitor, keyboard, and mouse connect to appropriate video and USB ports.' },
             { id: 'bios', name: 'BIOS/UEFI (System Firmware)', category: 'bios', desc: 'BIOS/UEFI is motherboard firmware used to initialize hardware and provide configuration settings before the operating system loads.' },
@@ -876,7 +876,7 @@
             // Round 2 Mini-Quiz
             [
                 { q: "Which part is the powerhouse (mitochondria) of the PC that feeds energy to everything?", choices: ["PSU", "Motherboard", "Case Fan", "Hard Drive"], correct: 0 },
-                { q: "Which drive is an older spinning drive â slower than an SSD, but cheap for bulk storage?", choices: ["Hard Drive", "NVMe SSD", "RAM", "GPU"], correct: 0 }
+                { q: "Which drive is an older spinning drive \u2014 slower than an SSD, but cheap for bulk storage?", choices: ["Hard Drive", "NVMe SSD", "RAM", "GPU"], correct: 0 }
             ]
         ];
 
@@ -1267,7 +1267,7 @@ partsToDisplay.forEach(partId => {
                 socket.className = `socket ${isFilled ? 'filled' : ''}`;
                 socket.innerHTML = `
                     <div class="socket-title">${partData.name}</div>
-                    <div class="socket-content">${gameState.round === 3 && !campaignStage.startsWith('level2') ? (isFilled ? 'COMPLETE â' : 'SELECT IN TRAY') : (isFilled ? (partId === 'bios' ? 'FIRMWARE VERIFIED â' : 'INSTALLED â') : 'EMPTY')}</div>
+                    <div class="socket-content">${gameState.round === 3 && !campaignStage.startsWith('level2') ? (isFilled ? 'COMPLETE \u2713' : 'SELECT IN TRAY') : (isFilled ? (partId === 'bios' ? 'FIRMWARE VERIFIED \u2713' : 'INSTALLED \u2713') : 'EMPTY')}</div>
                 `;
                 socket.addEventListener('dragover', (e) => {
                     if (gameState.round === 3 || campaignStage.startsWith('level2')) return;
@@ -1337,7 +1337,7 @@ socket.addEventListener('click', () => {
      panel.appendChild(progress);
      missionRequired.forEach(id => {
          const row = document.createElement('p');
-         row.textContent = (missionInspected.has(id) ? 'â ' : 'â ') + HARDWARE_DB.find(p => p.id === id).name;
+         row.textContent = (missionInspected.has(id) ? '\u2713 ' : '\u25CB ') + HARDWARE_DB.find(p => p.id === id).name;
          panel.appendChild(row);
      });
      const diagnose = document.createElement('button');
@@ -1410,7 +1410,7 @@ socket.addEventListener('click', () => {
          !missionRequired.every(id => missionInspected.has(id))) return;
      campaignStage = 'level2Diagnosing';
      showMissionChoice('MISSION 1 / DIAGNOSIS',
-         'The CPU reaches 95Â°C and the computer shuts down. The CPU cooler fan is stopped, while the case fan works. What is the most likely cause?', [
+         'The CPU reaches 95\u00B0C and the computer shuts down. The CPU cooler fan is stopped, while the case fan works. What is the most likely cause?', [
          {text:'A disconnected CPU cooler fan power cable', correct:true,
           feedback:'Correct. The stopped cooler fan and disconnected CPU_FAN cable explain the cooling failure in this scenario.'},
          {text:'The computer has too much RAM', correct:false,
@@ -1448,7 +1448,7 @@ socket.addEventListener('click', () => {
  function showMissionVerification() {
      campaignStage = 'level2Verifying';
      showMissionChoice('MISSION 1 / VERIFY REPAIR',
-         'The simulated system restarts. The CPU cooler fan spins and the CPU stabilizes at 43Â°C under light load. What is the best final step?', [
+         'The simulated system restarts. The CPU cooler fan spins and the CPU stabilizes at 43\u00B0C under light load. What is the best final step?', [
          {text:'Monitor fan operation and temperatures under an appropriate test workload', correct:true,
           feedback:'Correct. Observe temperatures and fan operation under a controlled test. A single temperature reading does not guarantee every workload is safe.'},
          {text:'Ignore future shutdowns', correct:false,
@@ -1467,7 +1467,7 @@ socket.addEventListener('click', () => {
      mainOverlay.classList.remove('overheat');
      mainOverlay.classList.add('active');
      overlayTitle.textContent = 'MISSION 1 COMPLETE';
-     overlayDesc.textContent = 'You investigated a 95Â°C shutdown, identified a disconnected CPU cooler fan cable, followed safe repair steps, and verified stable operation. +300 points. Level 2 Mission 1 is complete.';
+     overlayDesc.textContent = 'You investigated a 95\u00B0C shutdown, identified a disconnected CPU cooler fan cable, followed safe repair steps, and verified stable operation. +300 points. Level 2 Mission 1 is complete.';
      overlayBtn.textContent = 'START MISSION 2';
      introGuideBtn.style.display = 'block';
  }
@@ -1586,7 +1586,7 @@ function updateLevel3Progress(done, total, label) {
     meter = document.createElement('div');
     meter.id = 'level3Progress';
     meter.className = 'level3-progress-wrap';
-    meter.innerHTML = '<div class="level3-loading-heading">LOADING<span class="level3-loading-dots" aria-hidden="true"></span></div><div class="level3-progress-track" role="progressbar" aria-label="Correct answers completed" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="level3-progress-fill" id="level3ProgressFill"></div></div><div class="level3-progress-percent" id="level3ProgressPercent">0%</div><div class="level3-progress-detail"><span id="level3ProgressName"></span> â <span id="level3ProgressCount"></span></div>';
+    meter.innerHTML = '<div class="level3-loading-heading">LOADING<span class="level3-loading-dots" aria-hidden="true"></span></div><div class="level3-progress-track" role="progressbar" aria-label="Correct answers completed" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="level3-progress-fill" id="level3ProgressFill"></div></div><div class="level3-progress-percent" id="level3ProgressPercent">0%</div><div class="level3-progress-detail"><span id="level3ProgressName"></span> \u2014 <span id="level3ProgressCount"></span></div>';
     quizQuestion.parentNode.insertBefore(meter, quizQuestion);
   }
   const percent = Math.round(100 * done / total);
@@ -1674,7 +1674,7 @@ function showLevel3AssessmentStep() {
         quizChoices.innerHTML = "";
         const review = document.createElement("button");
         review.className = "quiz-btn";
-        review.textContent = "ð REVIEW THIS TOPIC";
+        review.textContent = "\u{1F4D6} REVIEW THIS TOPIC";
         review.addEventListener("click", () => {
           populateGuide();
           guideModal.classList.add("active");
@@ -1710,7 +1710,7 @@ function setLevel3Dashboard(enabled) {
   container.classList.toggle('level3-mode', enabled);
   container.style.setProperty('--level3-overlay-top', (dashboard.offsetTop + dashboard.offsetHeight) + 'px');
   document.querySelector('.heat-container').style.visibility = enabled ? 'hidden' : 'visible';
-  document.getElementById('pauseBtn').textContent = 'â¸';
+  document.getElementById('pauseBtn').textContent = '\u23F8';
   level3Paused = false;
 }
 let level3MissionIndex = 0;
@@ -1848,7 +1848,7 @@ function handlePartPlacement(draggedId, targetSocketId) {
 
             const reviewButton = document.createElement('button');
             reviewButton.className = 'quiz-btn';
-            reviewButton.textContent = 'ð REVIEW THIS TOPIC';
+            reviewButton.textContent = '\u{1F4D6} REVIEW THIS TOPIC';
             reviewButton.addEventListener('click', () => {
                 // The guide sits above the quiz, so closing it returns here.
                 populateGuide();
@@ -2012,7 +2012,7 @@ function handlePartPlacement(draggedId, targetSocketId) {
 
  	   overlayDesc.innerHTML = `
     		<span style="color: #ef4444; font-weight: bold;">
-      	  		â  CRITICAL SYSTEM WARNING
+      	  		\u26A0 CRITICAL SYSTEM WARNING
     		</span>
 
     		<span style="display: block; margin-top: 10px;">
@@ -2022,7 +2022,7 @@ function handlePartPlacement(draggedId, targetSocketId) {
     		<span style="display: block; color: #ef4444;
                  		font-size: 20px; font-weight: bold;
                  		margin: 12px 0;">
-        		CPU TEMPERATURE: 95Â°C (203Â°F)
+        		CPU TEMPERATURE: 95\u00B0C (203\u00B0F)
     		</span>
 
     		<span style="display: block; margin-top: 12px;">
@@ -2116,7 +2116,7 @@ function populateGuide() {
         list.appendChild(heading);
     }
 
-    addSection('LEVEL 1 Â· HARDWARE & SETUP REFERENCE (13 TOPICS)');
+    addSection('LEVEL 1 \u00B7 HARDWARE & SETUP REFERENCE (13 TOPICS)');
     HARDWARE_DB.forEach(part => {
         const item = document.createElement('div');
         item.className = 'guide-item';
@@ -2129,7 +2129,7 @@ function populateGuide() {
         list.appendChild(item);
     });
 
-    addSection('ROUND 3 Â· SYSTEM SETUP REVIEW');
+    addSection('ROUND 3 \u00B7 SYSTEM SETUP REVIEW');
     ROUND3_REVIEW.forEach(topic => {
         const item = document.createElement('div');
         item.className = 'guide-item';
@@ -2145,7 +2145,7 @@ function populateGuide() {
         list.appendChild(item);
     });
 
-    addSection('LEVEL 2 Â· MISSION 1 COOLING TROUBLESHOOTING');
+    addSection('LEVEL 2 \u00B7 MISSION 1 COOLING TROUBLESHOOTING');
     const mission = document.createElement('div');
     mission.className = 'guide-item';
     const missionTitle = document.createElement('h4');
@@ -2155,7 +2155,7 @@ function populateGuide() {
     mission.append(missionTitle, missionText);
     list.appendChild(mission);
 
-    addSection('LEVEL 2 Â· MISSION 2 CYBER INVESTIGATION');
+    addSection('LEVEL 2 \u00B7 MISSION 2 CYBER INVESTIGATION');
     [...CYBER_TOOLS, ...CYBER_RESPONSE].forEach(topic => {
         const item = document.createElement('div');
         item.className = 'guide-item';
@@ -2167,7 +2167,7 @@ function populateGuide() {
         item.append(title, description);
         list.appendChild(item);
     });
-    addSection('LEVEL 3 Â· MISSION 1: FIRST BOOT & OS INSTALLATION');
+    addSection('LEVEL 3 \u00B7 MISSION 1: FIRST BOOT & OS INSTALLATION');
     const level3Guide = [
       {topic:'firmware', title:'BIOS/UEFI hardware checks', points:['Confirm CPU, RAM and storage are detected in firmware.','Check CPU cooler fan operation and temperatures after the Level 2 repair.']},
       {topic:'cooling', title:'Cooling verification', points:['Confirm the CPU fan spins as expected and that temperature remains within safe limits.','Stop and investigate if overheating or shutdown warnings return.']},
@@ -2202,7 +2202,7 @@ function populateGuide() {
     });
     }
     addLevel3GuideEntries(level3Guide);
-    addSection('LEVEL 3 Â· MISSION 2: SECURE & VERIFY YOUR PC');
+    addSection('LEVEL 3 \u00B7 MISSION 2: SECURE & VERIFY YOUR PC');
     addLevel3GuideEntries(level3GuideMission2);
 }
 
@@ -2237,7 +2237,7 @@ function populateGuide() {
 
             if (gameState.isPaused) {
                 gameState.isPaused = false;
-                document.getElementById('pauseBtn').textContent = 'â¸';
+                document.getElementById('pauseBtn').textContent = '\u23F8';
                 mainOverlay.classList.remove('active');
                 return;
             }
@@ -2248,7 +2248,7 @@ function populateGuide() {
         
         document.getElementById('soundToggleBtn').addEventListener('click', () => {
             gameState.soundEnabled = !gameState.soundEnabled;
-            document.getElementById('soundToggleBtn').textContent = gameState.soundEnabled ? 'ð' : 'ð';
+            document.getElementById('soundToggleBtn').textContent = gameState.soundEnabled ? '\u{1F50A}' : '\u{1F507}';
             playSound('click');
         });
         document.getElementById('bgmToggleBtn').addEventListener('click', toggleBGM);
@@ -2257,7 +2257,7 @@ function populateGuide() {
         document.getElementById('pauseBtn').addEventListener('click', () => {
             if (!gameState.isPlaying) return;
             gameState.isPaused = !gameState.isPaused;
-            document.getElementById('pauseBtn').textContent = gameState.isPaused ? 'â¶' : 'â¸';
+            document.getElementById('pauseBtn').textContent = gameState.isPaused ? '\u25B6' : '\u23F8';
             if (gameState.isPaused) {
                 mainOverlay.classList.add('active');
                 overlayTitle.textContent = "GAME PAUSED"; overlayDesc.textContent = "Take a break."; overlayBtn.textContent = "RESUME";
@@ -2427,7 +2427,7 @@ function populateGuide() {
 
             // Record this verification only once.
             verified.add(check.id);
-            button.textContent = 'â ' + check.label;
+            button.textContent = '\u2713 ' + check.label;
             button.disabled = true;
 
             // Unlock completion after all three checks.
@@ -2460,7 +2460,7 @@ function populateGuide() {
 const CYBER_TOOLS = [
     {
         id: 'tasks', title: 'Task Manager',
-        evidence: ['System CPU usage: 94%', 'SyncAssist.exe Â· PID 4820 Â· 81% CPU', 'Document editor Â· 5% CPU Â· sluggish'],
+        evidence: ['System CPU usage: 94%', 'SyncAssist.exe \u00B7 PID 4820 \u00B7 81% CPU', 'Document editor \u00B7 5% CPU \u00B7 sluggish'],
         guide: 'Task Manager shows current resource usage and process IDs (PIDs). High usage can explain poor performance. Use the PID to compare observations from the same time period.',
         question: 'What can you conclude from this snapshot?',
         answers: [
@@ -2471,7 +2471,7 @@ const CYBER_TOOLS = [
     },
     {
         id: 'devices', title: 'Device Manager',
-        evidence: ['Display adapter Â· working properly', 'Network adapter Â· working properly', 'Storage controller Â· working properly'],
+        evidence: ['Display adapter \u00B7 working properly', 'Network adapter \u00B7 working properly', 'Storage controller \u00B7 working properly'],
         guide: 'Device Manager shows whether Windows recognizes devices and reports problems with their drivers or configuration. A normal status covers the listed devices and is limited to what Windows can detect.',
         question: 'How does this change your investigation?',
         answers: [
@@ -2482,7 +2482,7 @@ const CYBER_TOOLS = [
     },
     {
         id: 'process', title: 'Process Details',
-        evidence: ['SyncAssist.exe Â· PID 4820', 'Path: C:/Users/Student/AppData/Local/Temp/SyncAssist.exe', 'Publisher: unverified Â· Digital signature: absent', 'Approved software inventory: no matching application'],
+        evidence: ['SyncAssist.exe \u00B7 PID 4820', 'Path: C:/Users/Student/AppData/Local/Temp/SyncAssist.exe', 'Publisher: unverified \u00B7 Digital signature: absent', 'Approved software inventory: no matching application'],
         guide: 'A filename is easy to imitate. Compare the full path, publisher, signature and software inventory. An unsigned file in a temporary folder deserves investigation in context.',
         question: 'What does this combination of findings justify?',
         answers: [
@@ -2493,7 +2493,7 @@ const CYBER_TOOLS = [
     },
     {
         id: 'network', title: 'Network Monitor',
-        evidence: ['10:14â10:17 Â· repeated outbound connections', 'PID 4820 Â· TCP Â· 203.0.113.42:443 (training address)', 'Destination has no match in the approved service inventory'],
+        evidence: ['10:14\u201310:17 \u00B7 repeated outbound connections', 'PID 4820 \u00B7 TCP \u00B7 203.0.113.42:443 (training address)', 'Destination has no match in the approved service inventory'],
         guide: 'Network tools can show remote addresses, ports and associated processes. Port 443 commonly carries HTTPS. A port and destination give investigative context, while a connection record alone cannot show what data was sent.',
         question: 'What is the strongest supported interpretation?',
         answers: [
@@ -2504,7 +2504,7 @@ const CYBER_TOOLS = [
     },
     {
         id: 'events', title: 'Event Viewer',
-        evidence: ['10:12 Â· Application log Â· SyncAssist.exe started, PID 4820', '10:13 Â· Support log Â· editor response time exceeded threshold', '10:14 Â· First outbound connection in Network Monitor'],
+        evidence: ['10:12 \u00B7 Application log \u00B7 SyncAssist.exe started, PID 4820', '10:13 \u00B7 Support log \u00B7 editor response time exceeded threshold', '10:14 \u00B7 First outbound connection in Network Monitor'],
         guide: 'Logs help establish a timeline. Match timestamps, process IDs and paths across tools. An event happening first gives you a lead. Compare it with other evidence to evaluate cause.',
         question: 'What does the log timeline add?',
         answers: [
@@ -2515,7 +2515,7 @@ const CYBER_TOOLS = [
     },
     {
         id: 'security', title: 'Windows Security',
-        evidence: ['10:18 Â· Protection history Â· High-severity training detection', 'Affected file: C:/Users/Student/AppData/Local/Temp/SyncAssist.exe', 'Status: remediation pending Â· Active process still present'],
+        evidence: ['10:18 \u00B7 Protection history \u00B7 High-severity training detection', 'Affected file: C:/Users/Student/AppData/Local/Temp/SyncAssist.exe', 'Status: remediation pending \u00B7 Active process still present'],
         guide: 'Protection history records detections, affected files and remediation status. Match the exact path and other findings. A detection can be a false positive, and pending remediation means follow-up is needed.',
         question: 'What does this result add to the case?',
         answers: [
@@ -2529,7 +2529,7 @@ const CYBER_TOOLS = [
 const CYBER_RESPONSE = [
     {
         id: 'diagnosis', title: 'Evidence-based diagnosis',
-        evidence: ['Cooling check: 43Â°C at light load Â· fan operating normally', 'PID 4820 links the CPU spike and outbound traffic. The process path matches the security detection.'],
+        evidence: ['Cooling check: 43\u00B0C at light load \u00B7 fan operating normally', 'PID 4820 links the CPU spike and outbound traffic. The process path matches the security detection.'],
         guide: 'Use multiple independent observations to justify a working diagnosis. Explain the impact you observed and record what still needs investigation.',
         question: 'Which diagnosis best fits the evidence?',
         answers: [
@@ -2551,7 +2551,7 @@ const CYBER_RESPONSE = [
     },
     {
         id: 'verify', title: 'Verify recovery',
-        evidence: ['Incident response preserved evidence and completed authorized remediation.', 'Follow-up scan: no active detection Â· CPU near baseline Â· suspicious process absent.', 'Workstation still isolated. Approved reconnection is pending.'],
+        evidence: ['Incident response preserved evidence and completed authorized remediation.', 'Follow-up scan: no active detection \u00B7 CPU near baseline \u00B7 suspicious process absent.', 'Workstation still isolated. Approved reconnection is pending.'],
         guide: 'Verify recovery with independent checks for both security and normal operation. An isolated host cannot demonstrate normal production traffic. After clearance, confirm monitoring, expected traffic and service function.',
         question: 'What should happen before closing the incident?',
         answers: [
@@ -2595,7 +2595,7 @@ function renderCyberDesktop(focusId) {
     CYBER_TOOLS.forEach(topic => {
         const button = document.createElement('button');
         button.className = 'quiz-btn';
-        button.textContent = topic.title + (cyberReviewed.has(topic.id) ? ' â' : '');
+        button.textContent = topic.title + (cyberReviewed.has(topic.id) ? ' \u2713' : '');
         button.addEventListener('click', () => showCyberQuestion(topic, () => {
             cyberReviewed.add(topic.id);
             quizOverlay.classList.remove('active');
