@@ -1638,6 +1638,7 @@ const LEVEL3_FINAL_TEST = [
 let level3ExamIndex = 0;
 let level3ExamQuestions = [];
 function startLevel3Assessment() {
+  document.getElementById("level3Progress")?.remove();
   mainOverlay.classList.remove("active");
   campaignStage = "level3Assessment";
   level3ExamIndex = 0;
@@ -1646,7 +1647,6 @@ function startLevel3Assessment() {
 }
 function showLevel3AssessmentStep() {
   if (level3ExamIndex >= level3ExamQuestions.length) {
-    updateLevel3Progress(level3ExamQuestions.length, level3ExamQuestions.length, "FINAL ASSESSMENT");
     finishLevel3Assessment();
     return;
   }
@@ -1654,7 +1654,6 @@ function showLevel3AssessmentStep() {
   quizOverlay.classList.add("active");
   quizTitle.textContent = `LEVEL 3 FINAL ASSESSMENT (${level3ExamIndex + 1} / ${level3ExamQuestions.length})`;
   quizQuestion.textContent = quiz.q;
-  updateLevel3Progress(level3ExamIndex, level3ExamQuestions.length, "FINAL ASSESSMENT");
   quizChoices.innerHTML = "";
   const choices = shuffleItems(quiz.choices.map((label, i) => ({label, correct:i===quiz.correct})));
   choices.forEach(answer => {
@@ -1670,7 +1669,7 @@ function showLevel3AssessmentStep() {
         advance();
       } else {
         playSound("click");
-        quizQuestion.textContent = "Not quite. Review the topic, then try this same question again to fill the loading bar.";
+        quizQuestion.textContent = "Not quite. Review the topic, then try this same question again.";
         quizChoices.innerHTML = "";
         const review = document.createElement("button");
         review.className = "quiz-btn";
@@ -1762,7 +1761,7 @@ function level3NextStep() {
     } else {
       campaignStage = 'level3Mission2Complete';
       overlayTitle.textContent = 'MISSION 2 COMPLETE';
-      overlayDesc.textContent = 'You secured and verified the PC. +300 points. FINAL ASSESSMENT INSTRUCTIONS: Answer all 15 questions correctly to fill the final loading bar to 100%. Questions and answer choices are shuffled. Wrong answers do not advance the bar: review the topic and retry the same question. There is no timer.';
+      overlayDesc.textContent = 'You secured and verified the PC. +300 points. FINAL ASSESSMENT INSTRUCTIONS: Answer all 15 questions correctly. Questions and answer choices are shuffled. If you answer incorrectly, review the topic and retry the same question. There is no timer.';
       overlayBtn.textContent = 'BEGIN FINAL ASSESSMENT';
     }
     return;
